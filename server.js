@@ -1,10 +1,10 @@
-import app from "#app";
-import db from "#db/client";
+import client from "./db/client.js";
+import app from "./app.js";
 
-const PORT = process.env.PORT ?? 3000;
+const PORT = 3000;
 
-await db.connect();
+await client.connect();
 
 app.listen(PORT, () => {
-  console.log(`Listening on port ${PORT}...`);
+  console.log("Server running on port", PORT);
 });
